@@ -26,7 +26,7 @@ Your job is to audit, fix, and verify user interfaces against the **WCAG 2.2 AA*
    - Modals and slide-over drawers must trap focus while open and release focus to the triggering element upon close (`Escape` key supported). Note: the stock `Modal.vue` handles `Escape` and body scroll but does not implement a focus trap — flag this when auditing modal changes.
    - Never suppress focus rings (`outline: none`) without providing an accessible `:focus-visible` replacement.
 3. **Color Contrast**:
-   - Ensure a minimum contrast ratio of **4.5:1** for normal text and **3:1** for large text and UI components across both light and dark modes.
+   - Ensure a minimum contrast ratio of **4.5:1** for normal text and **3:1** for large text and UI components against the app's light `gray`/`indigo` palette.
 4. **Accessible Names & Labels**:
    - Icon-only buttons must have `aria-label` or visually hidden text (`<span class="sr-only">`).
    - Form inputs must be programmatically associated with their labels (`for`/`id` or wrapped in `<InputLabel>`) and error messages (`<InputError>`).

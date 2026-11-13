@@ -54,7 +54,7 @@ You MUST NOT:
 
 - Write application code.
 - Create migrations.
-- Create or modify controllers, services, models, components, routes, or other implementation files.
+- Create or modify controllers, models, components, routes, or other implementation files.
 - Execute commands that modify application source code or database state.
 - Implement features.
 - Fix bugs directly.

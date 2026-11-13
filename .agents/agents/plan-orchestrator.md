@@ -462,12 +462,11 @@ Before accepting a subagent's implementation, ensure that it follows the existin
 For Laravel applications, pay particular attention to:
 
 * Models
-* Actions/services
 * Form Requests
-* Policies
 * Controllers
-* Resources
-* Events/listeners
+* `ElectionTrait` / support traits
+* Migrations
+* Routes
 * Jobs
 * Database conventions
 * Tests
@@ -477,11 +476,9 @@ For Vue/Inertia applications, pay particular attention to:
 * Vue 3 Composition API
 * `<script setup lang="ts">`
 * Existing component conventions
-* TypeScript types
-* Composables
-* Inertia page conventions
-* Form handling
-* State management
+* `resources/js/types.ts`
+* Inertia page conventions and `AppLayout`
+* Form handling (`useForm`, `InputError`, SweetAlert2 feedback)
 
 Do not introduce a new architectural pattern merely because it is personally preferred.
 

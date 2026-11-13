@@ -40,7 +40,7 @@ Read and follow the `codebase-analysis` skill.
 You must:
 
 1. Understand the user's investigation question.
-2. Search existing reports before beginning.
+2. Check `AGENTS.md` and the session context for prior findings before beginning.
 3. Identify relevant parts of the codebase.
 4. Trace relationships and execution/data flows.
 5. Verify conclusions against migrations, models, controllers, routes,
@@ -80,11 +80,10 @@ Trace relevant relationships across:
 * migrations
 * pivot tables
 * controllers
-* services/actions
+* Form Requests
 * queries
-* policies
 * routes
-* events/jobs
+* `ElectionTrait` / support traits
 * frontend
 * tests
 

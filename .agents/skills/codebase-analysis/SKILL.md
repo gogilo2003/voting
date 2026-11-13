@@ -100,7 +100,7 @@ Determine:
 2. What component is involved?
 3. What behaviour needs to be understood?
 4. What surrounding components could affect the answer?
-5. Is this likely covered by an existing report?
+5. Is this likely already explained in `AGENTS.md` or the session context?
 
 Do not start editing code during this stage.
 
@@ -131,7 +131,6 @@ Identify the relevant:
 - `resources/js/types.ts`
 - tests
 - configuration (`config/`, `.env.example`)
-- configuration
 - third-party packages
 
 Do not inspect everything indiscriminately.
@@ -235,17 +234,17 @@ When investigating Eloquent relationships, inspect both sides.
 For example:
 
 ```
-Allocation
+Election
     ↓
 belongsToMany
     ↓
-intake_staff_subject
+election_position
     ↓
-Intake
+Position
     ↓
 hasMany
     ↓
-StudentEnrollment
+Candidate
 ```
 
 Inspect:
@@ -335,22 +334,20 @@ Examples:
 - Laravel
 - Inertia
 - Vue
-- Stancl Tenancy
 - Sanctum
-- Passport
-- PrimeVue
+- Jetstream / Fortify
+- Tailwind CSS
+- `vue-tailwind-datepicker`
+- SweetAlert2
+- maatwebsite/excel, dompdf, snappy
 
 ---
 
 # 9. Report Management
 
-All substantial investigations must be documented in:
+Do not create a `docs/reports/` tree for this repo. Deliver substantial investigations in the session.
 
-```
-docs/reports/
-```
-
-Reports use this naming convention:
+If the user explicitly requests a persisted report, use this naming convention and state the chosen location:
 
 ```
 RPT_NNN-topic-vX.Y.md
@@ -366,15 +363,7 @@ RPT_001-authentication-v1.0.md
 
 # 10. Report Identification
 
-Use the lowest available sequential report number.
-
-Before creating a report:
-
-1. Read `docs/reports/README.md`.
-2. Check existing report filenames.
-3. Determine whether the subject already exists.
-
-Never create duplicate reports for the same logical subject.
+Use the lowest available sequential number when the user has asked for persistent reports. Check the target directory for existing filenames and avoid duplicate subjects.
 
 ---
 
@@ -505,24 +494,7 @@ Prefer:
 
 # 15. Report Index
 
-Maintain:
-
-```
-docs/reports/README.md
-```
-
-Example:
-
-```markdown
-# Codebase Investigation Reports
-
-| ID      | Subject                 | Version | Status | Updated    |
-| ------- | ----------------------- | ------- | ------ | ---------- |
-| RPT_001 | Authentication          | v1.2    | Active | 2026-09-05 |
-| RPT_002 | Enrollment Architecture | v1.0    | Active | 2026-09-05 |
-```
-
-When a report is created or versioned, update the index.
+Only if the user asked for persisted reports, maintain an index alongside them listing ID, subject, version, status, and update date. Otherwise skip this section.
 
 ---
 

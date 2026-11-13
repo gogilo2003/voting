@@ -94,8 +94,8 @@ Do not add ARIA attributes merely to make markup appear accessible.
 
 Before creating an accessible component:
 
-1. Search `@/Components`.
-2. Search feature components.
+1. Search `resources/js/Components`.
+2. Inspect the closest existing page for the same pattern.
 3. Check whether an existing component already provides the required semantics.
 4. Check whether the existing component supports keyboard interaction, labels, focus and errors.
 5. Reuse or improve it before creating another component.
