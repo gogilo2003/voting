@@ -53,4 +53,4 @@ There is **no service or repository layer** in this repo. Controllers may contai
 - **Out-of-Scope**:
   - Do NOT invent new architectural layers or alter the conventions documented in `AGENTS.md` without user alignment.
   - Do NOT modify Vue templates or frontend styling (delegate to `frontend-engineer`).
-  - Do NOT create `docs/` discussion/decision/plan artifacts; this repo has no such pipeline.
+  - Do NOT create documentation artifacts outside the documented `docs/` workflow folders; reports and discussions are versioned, decisions and plans are single-instance, and all are created by the planning stages.

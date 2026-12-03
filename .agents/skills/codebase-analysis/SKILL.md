@@ -18,7 +18,7 @@ technical conclusions.
 The objective is to produce evidence-based understanding rather than
 guessing from isolated files.
 
-Investigations are reported in the session. This repo has no `docs/reports/` knowledge base; do not create one unless the user asks.
+Substantial investigations are persisted in `docs/reports/` as versioned `RPT_###_<topic>-report-v<major>.<minor>.md` documents.
 
 ---
 
@@ -108,7 +108,7 @@ Do not start editing code during this stage.
 
 ## Stage 2 — Check for Prior Context
 
-This repo has no stored reports. Check `AGENTS.md`, recent commits, and the session context for prior conclusions instead of searching `docs/reports/`.
+Check `docs/reports/` for prior `RPT_###` documents, then `AGENTS.md`, recent commits and the session context.
 
 If prior findings exist, verify them against the current code rather than trusting them blindly.
 
@@ -345,52 +345,23 @@ Examples:
 
 # 9. Report Management
 
-Do not create a `docs/reports/` tree for this repo. Deliver substantial investigations in the session.
-
-If the user explicitly requests a persisted report, use this naming convention and state the chosen location:
-
-```
-RPT_NNN-topic-vX.Y.md
-```
-
-Example:
-
-```
-RPT_001-authentication-v1.0.md
-```
+Persist substantial investigations in `docs/reports/` as `RPT_###_<topic>-report-v<major>.<minor>.md` documents. Do not create parallel report trees.
 
 ---
 
 # 10. Report Identification
 
-Use the lowest available sequential number when the user has asked for persistent reports. Check the target directory for existing filenames and avoid duplicate subjects.
+Use the next unused zero-padded `RPT_` serial for a new report subject and start it at `v1.0`. Check `docs/reports/` for existing `RPT_*` files; never reuse a serial. A revised version of the same report keeps its existing serial and increments the version.
 
 ---
 
-# 11. Report Versioning
+# 11. Updating Reports
 
-Use semantic-style versions.
-
-### v1.0
-
-Initial investigation.
-
-### v1.1
-
-Additional findings, clarification, or small corrections.
-
-### v1.2
-
-Further investigation without changing the fundamental understanding.
-
-### v2.0
-
-Material change in understanding, architecture, behaviour, or conclusions.
-
-Create a new major version when the previous report's core conclusions are
-no longer sufficient or materially change.
-
-Never overwrite a previous version.
+* Keep the same `RPT_###` serial when revising the same report subject.
+* Use minor versions (`v1.1`, `v1.2`, …) for clarifications or additional evidence that do not change the core conclusions.
+* Use major versions (`v2.0`, …) when conclusions or the architecture materially change.
+* Create a new file for each version, cross-reference the previous version, and never delete historical versions.
+* A genuinely new report subject gets the next unused `RPT_###` serial.
 
 ---
 
@@ -424,10 +395,11 @@ Use this structure unless another structure is more appropriate:
 ```markdown
 # <Title>
 
-**Report ID:** RPT_NNN
+**Report ID:** RPT_###
 **Version:** v1.0
-**Status:** Active
+**Status:** Draft | Approved | Superseded
 **Date:** YYYY-MM-DD
+**Supersedes:** RPT_###_...-vX.Y.md (optional)
 
 ## 1. Investigation Objective
 

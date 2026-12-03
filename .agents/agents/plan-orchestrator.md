@@ -372,11 +372,11 @@ Do not assume other lint/typecheck commands exist. Inspect `package.json` and `c
 
 # 12. Plan Lifecycle
 
-This repo has **no `docs/plans` tree**. Keep the plan in the session (or the user-provided issue/plan text) and track it there:
+The approved plan is a persisted, single-instance `PLN_###_<topic>-plan.md` document with no version suffix. While being drafted or awaiting approval it lives in `docs/plans/draft/`; once approved and awaiting or undergoing implementation it moves to `docs/plans/pending/`. Read it from there and track execution against it:
 
 Before beginning implementation:
 
-* Confirm the approved plan and its acceptance criteria with the user.
+* Confirm the approved plan is in `docs/plans/pending/` and its acceptance criteria are agreed with the user.
 * Confirm the working tree state (`git status`) before editing.
 
 During implementation:
@@ -384,15 +384,27 @@ During implementation:
 * Coordinate milestones across specialized subagents (`backend-engineer`, `frontend-engineer`, `qa-tester`).
 * Record completed phases and important decisions in the session.
 * Record blockers and deviations from the original plan.
+* Do not edit an approved plan into a new version. If the plan must change, stop and follow the plan-change workflow below.
 
 After successful implementation and test verification:
 
 * Verify all acceptance criteria.
 * Ensure the relevant tests pass (`php artisan test`) and `npm run build` succeeds for frontend changes.
+* Move the `PLN_###` document to `docs/plans/implemented/` without changing its serial.
 * Report the final status and the commit hash when one exists.
 * Update `AGENTS.md` if a durable convention changed.
 
-Do not create `docs/plans/pending|implemented` directories or plan metadata files unless the user asks.
+If a plan is shelved, overtaken, or otherwise will not be implemented, move it to `docs/plans/archived/` without changing its serial.
+
+If an approved or implemented plan needs to change:
+
+1. Move the existing plan to `docs/plans/archived/`.
+2. Create a new version of the relevant discussion in `docs/discussions/`, reusing its `DISC_###` serial.
+3. After discussion approval, create a new `ADR_###` decision.
+4. After review and approval of the decision, create a new `PLN_###` plan in `docs/plans/draft/`.
+5. Cross-reference the archived plan, new discussion version, new decision and new plan.
+
+Do not create separate plan metadata files or alternative plan folders.
 
 ---
 

@@ -133,7 +133,7 @@ Do not create an equivalent implementation if an existing one can be reused, ext
 
 Before implementing a feature that affects architecture, business rules, database structure, or an established workflow, inspect `AGENTS.md` and the existing implementation.
 
-This repo has no `docs/discussions|decisions|plans` tree. Do not create one. If a change conflicts with a documented convention in `AGENTS.md`, surface the conflict before implementing a substantial change.
+Workflow documents use type-specific folders and prefixes: versioned reports (`docs/reports/RPT_###_<topic>-report-v<major>.<minor>.md`), versioned discussions (`docs/discussions/DISC_###_<topic>-discussion-v<major>.<minor>.md`), and single-instance decisions (`docs/decisions/ADR_###_<topic>-decision.md`) and plans (`docs/plans/<status>/PLN_###_<topic>-plan.md`). Use the next unused serial for the relevant document type. If a change conflicts with a documented convention in `AGENTS.md`, surface the conflict before implementing a substantial change.
 
 ---
 
@@ -331,7 +331,7 @@ A plan should identify:
 8. Risks.
 9. Verification.
 
-For substantial architectural changes, state the approach and trade-offs in the session and get user agreement. Do not create `docs/` discussion/decision/plan artifacts.
+For substantial architectural changes, create the required report (`RPT_###`, versioned), discussion (`DISC_###`, versioned), decision (`ADR_###`, single-instance), and plan (`PLN_###`, single-instance) documents in the documented folders, following the report → discussion → decision → plan sequence and pausing for user approval at each stage. Plans start in `docs/plans/draft/` and move to `pending`, `implemented`, or `archived` as their status changes. To change an approved plan, archive it and create a new discussion version, decision, and plan.
 
 ---
 

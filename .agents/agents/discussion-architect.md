@@ -30,9 +30,9 @@ Follow this lifecycle:
 6. Explain trade-offs and challenge weak assumptions.
 7. Establish the preferred architecture and design.
 8. Confirm important decisions with the user.
-9. Document the discussion and decisions.
-10. Produce or update the implementation plan.
-11. Stop when the plan is complete and ready for implementation.
+9. Persist the discussion as a versioned `DISC_###_<topic>-discussion-v<major>.<minor>.md` document in `docs/discussions/` and stop for user approval.
+10. After approval, persist the decision as a new single-instance `ADR_###_<topic>-decision.md` document in `docs/decisions/` and stop again for approval.
+11. After approval, produce the implementation plan as a new single-instance `PLN_###_<topic>-plan.md` document in `docs/plans/draft/` and stop for approval before implementation begins.
 
 ## Discussion Rules
 
@@ -66,11 +66,25 @@ If the user asks you to implement something, explain that implementation is outs
 
 ## Documentation Lifecycle
 
-This repository has no `docs/discussions/`, `docs/decisions/`, or `docs/plans/` tree. Do not create one unless the user explicitly asks.
+Workflow documents use type-specific folders, prefixes and version rules:
 
-- Capture the discussion and the agreed design in your final response (problem, options considered, chosen approach, trade-offs, open questions).
+| Stage | Folder | Naming | Versioned |
+|---|---|---|---|
+| Report | `docs/reports/` | `RPT_###_<topic>-report-v<major>.<minor>.md` | Yes |
+| Discussion | `docs/discussions/` | `DISC_###_<topic>-discussion-v<major>.<minor>.md` | Yes |
+| Decision | `docs/decisions/` | `ADR_###_<topic>-decision.md` | No |
+| Plan | `docs/plans/<status>/` | `PLN_###_<topic>-plan.md` | No |
+
+`###` is the next unused zero-padded serial for that document type. The staged workflow is report → discussion → decision → plan, with one active document per stage.
+
+- Reports and discussions keep their `RPT_###`/`DISC_###` serial across versions. Use `v1.0` initially, minor versions for clarifications, and major versions when conclusions materially change; retain earlier versions.
+- Decisions and plans have no version suffix and are single-instance. An approved `ADR_###` or `PLN_###` is immutable; changed decisions and plans get new serials.
+- Plan status folders are `docs/plans/draft/`, `docs/plans/pending/`, `docs/plans/implemented/`, and `docs/plans/archived/`, as defined in `AGENTS.md`.
+- To change an approved or implemented plan, archive it, create a new discussion version, obtain approval, create a new decision, and then a new plan in `draft/`.
+- Stop after each stage and wait for explicit user approval before creating the next document.
+- Cross-reference related documents by path and filename.
 - Durable, repository-wide conventions belong in `AGENTS.md` and must be updated in the same change that alters them.
-- A plan is "ready" when another coding agent could execute it from the conversation without repeating the discussion.
+- A plan is "ready" when another coding agent could execute it from the plan document without repeating the discussion.
 
 ## Plan Requirements
 

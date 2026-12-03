@@ -47,6 +47,31 @@ No ESLint/Prettier/vue-tsc are installed and `tsconfig.json` is empty, so there 
 - Most pages import relatively (`../Components/...`) and `vite.config.js` declares no `@` alias even though `jsconfig.json` does; only some stock Profile partials use `@/...`. Match the relative style for new code.
 - `resources/js/app.js` imports Ziggy from `../../vendor/tightenco/ziggy/dist/vue.m`, so `composer install` must run before `npm run build`.
 
+## Documentation and workflow documents
+
+| Stage | Folder | Naming | Versioned |
+|---|---|---|---|
+| Report | `docs/reports/` | `RPT_###_<topic>-report-v<major>.<minor>.md` | Yes |
+| Discussion | `docs/discussions/` | `DISC_###_<topic>-discussion-v<major>.<minor>.md` | Yes |
+| Decision | `docs/decisions/` | `ADR_###_<topic>-decision.md` | No |
+| Plan | `docs/plans/<status>/` | `PLN_###_<topic>-plan.md` | No |
+
+- Examples: `docs/reports/RPT_001_ui-conformance-report-v1.0.md`, `docs/discussions/DISC_001_ui-conformance-discussion-v1.0.md`, `docs/decisions/ADR_001_ui-conformance-decision.md`, `docs/plans/draft/PLN_001_ui-conformance-plan.md`.
+- `###` is the next unused zero-padded serial for that document type (`001`, `002`, …).
+- Reports and discussions are versioned. Keep the same `RPT_###`/`DISC_###` serial across versions, create a new file for each version, and retain the earlier versions. Use `v1.0` initially, minor versions (`v1.1`, `v1.2`, …) for clarifications or additions that do not change the core conclusions, and major versions (`v2.0`, …) when conclusions or the architecture materially change.
+- Decisions and plans are single-instance documents with no version suffix. An `ADR_###` or `PLN_###` is immutable once approved; do not edit it into a new version. A changed decision gets a new `ADR_###`, and a changed plan gets a new `PLN_###`.
+- Plan status folders:
+  - `docs/plans/draft/`: the plan is being drafted or is waiting for approval.
+  - `docs/plans/pending/`: the plan is approved and is waiting for implementation or is being implemented.
+  - `docs/plans/implemented/`: implementation of the plan is complete.
+  - `docs/plans/archived/`: the plan was drafted but not implemented, and its implementation has been overtaken by events or shelved in favour of another approach.
+- Move a plan between status folders as its status changes; do not rename its `PLN_###` serial.
+- To change an approved or implemented plan: move the existing plan to `docs/plans/archived/`, create a new version of the relevant discussion, and after approval create a new `ADR_###`. Once the new decision is reviewed and approved, create a new `PLN_###` plan in `docs/plans/draft/` and cross-reference the archived plan and superseded decision.
+- Each stage requires explicit user approval before the next document is created.
+- Do not start implementation until the plan is approved and in `docs/plans/pending/`.
+- Cross-reference related documents by path and filename (for example, the plan links back to its report, discussion and decision).
+- Do not create other documentation trees or parallel naming conventions.
+
 ## Unrelated instruction sources
 
-`.agents/` is untracked and was copied from another project (VTCIMS). Its rules/skills reference PrimeVue, `@/helpers`, `docs/discussions|decisions|plans`, services/repositories, and a student/fee domain that do not exist here. Do not apply them wholesale — verify against this codebase first; only generic guidance (thin controllers, test after changes, commit style) carries over.
+`.agents/` is untracked and was copied from another project (VTCIMS). Its rules/skills reference PrimeVue, `@/helpers`, services/repositories, and a student/fee domain that do not exist here, and their documentation guidance only partially applies. Do not apply them wholesale — verify against this codebase first; where they conflict with the documentation convention above, `AGENTS.md` wins. Only generic guidance (thin controllers, test after changes, commit style) carries over.

@@ -3,7 +3,7 @@ name: codebase-analysis
 description: >
   Investigates an existing codebase to understand architecture, behaviour,
   relationships, data flow, business logic, dependencies, and implementation
-  decisions. Reports investigations in the session (the repo has no docs/reports tree).
+  decisions. Persists investigations as `RPT_###` documents in `docs/reports/`.
   Use when a question requires substantial or cross-file understanding of
   the codebase.
 model: flash
@@ -93,89 +93,26 @@ Stop when sufficient evidence has been obtained.
 
 ## Existing Reports
 
-This repo has no stored investigation reports. Do not create a `docs/reports/` tree. If the user asks to persist a report, ask where it should live; otherwise keep findings in the session.
+Persisted investigation reports live in `docs/reports/` as `RPT_###_<topic>-report-v<major>.<minor>.md`. Serials are zero-padded and assigned per report subject; a new version of the same report reuses its `RPT_###` serial. Check the directory and use the next unused `RPT_` serial only for a new subject.
 
 ---
 
 # Report Creation
 
-If the user explicitly asks for a persisted report, use:
+If the user asks for a persisted report, create a new `docs/reports/RPT_###_<topic>-report-v1.0.md` document using the next unused `RPT_` serial. Record the serial, version and path in your final response.
 
-```
-RPT_NNN-topic-vX.Y.md
-```
-
-Example:
-
-```
-RPT_001-authentication-v1.0.md
-```
-
-Use sequential numbering and record the file's location in your final response.
+For an existing report, create the next version with the same `RPT_###` serial: minor versions (`v1.1`, `v1.2`, …) for clarifications or additional evidence, and major versions (`v2.0`, …) when conclusions or the architecture materially change. Retain all previous versions.
 
 ---
 
-# Versioning Decision
+# Updating Reports
 
-Use the existing report when the new question materially belongs to the
-same logical subject.
+* A new report subject gets the next unused `RPT_###` serial and starts at `v1.0`.
+* Revisions of the same subject reuse the serial and increment the version.
+* Cross-reference the previous version and note what changed.
+* Never delete historical report versions.
 
-Examples:
-
-```
-Authentication
-    → password reset
-    → session handling
-    → login flow
-    → authentication middleware
-```
-
-These normally belong to the authentication report.
-
-A question such as:
-
-```
-"How does the duplicate-vote check work?"
-```
-
-should normally become a separate report.
-
----
-
-# Major Version Criteria
-
-Create v2.0 rather than v1.x when:
-
-* a previous conclusion is materially incorrect
-* the architecture has changed
-* the investigation reveals a fundamentally different design
-* the existing report's conceptual model needs substantial revision
-
-Use v1.x for:
-
-* additional evidence
-* clarification
-* small corrections
-* additional components
-* deeper explanation without changing the core conclusion
-
----
-
-# Report Integrity
-
-Never delete historical report versions unless explicitly instructed.
-
-When producing a new version:
-
-```
-v1.0
-v1.1
-v1.2
-```
-
-the previous files must remain available.
-
-The latest report should identify the revision history.
+A question such as "How does the duplicate-vote check work?" should normally become its own report subject and serial.
 
 ---
 
@@ -189,6 +126,7 @@ After the investigation, provide:
 * important findings
 * important caveats
 * report created/updated
+* report serial
 * report version
 * report path
 
@@ -219,5 +157,5 @@ An investigation is complete when:
 * conclusions have evidence;
 * uncertainties are documented;
 * the appropriate existing report has been updated OR a new report created (only if the user asked for persistence);
-* report versioning is correct;
+* report serial, naming and cross-references are correct;
 * the user receives a concise explanation.

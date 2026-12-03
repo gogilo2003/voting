@@ -351,7 +351,7 @@ When a requested change affects architecture, database design, business rules, o
 3. Check `AGENTS.md` for the documented conventions.
 4. State the proposed approach and trade-offs to the user before a major architectural change.
 
-This repo has no discussion/decision/plan document pipeline. Do not create `docs/` artifacts; record the rationale in the session and commit body.
+Substantial changes follow the report (`RPT_###`, versioned) → discussion (`DISC_###`, versioned) → decision (`ADR_###`, single-instance) → plan (`PLN_###`, single-instance) workflow, with user approval at each stage. Plans are stored under `docs/plans/<status>/` and move from `draft` to `pending`, then `implemented` or `archived`. To change an approved plan, archive it, create a new discussion version, then a new decision and plan. Record the final rationale in the commit body.
 
 ---
 
