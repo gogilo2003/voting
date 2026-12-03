@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Election;
 use Illuminate\Database\Seeder;
 
 class ElectionSeeder extends Seeder
@@ -12,6 +12,15 @@ class ElectionSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        if (Election::first()) {
+            return;
+        }
+
+        $election = new Election();
+        $election->title = '2026 Club Elections';
+        $election->description = 'Mock election used for local development.';
+        $election->start_at = now()->subDay();
+        $election->end_at = now()->addMonth();
+        $election->save();
     }
 }
