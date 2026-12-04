@@ -1,5 +1,5 @@
 <script setup>
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import { Link, useForm } from '@inertiajs/vue3';
 import AppButton from '../../Components/Public/AppButton.vue';
 import ArrowLeft from '../../Components/Icons/ArrowLeft.vue';
 import PublicLayout from '../../Layouts/PublicLayout.vue';
@@ -18,8 +18,6 @@ const submit = () => {
 </script>
 
 <template>
-    <Head title="Forgot password" />
-
     <PublicLayout title="Forgot password" mark>
         <template #nav>
             <Link :href="route('login')"

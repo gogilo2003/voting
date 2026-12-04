@@ -1,6 +1,5 @@
 <script setup>
 import { computed } from 'vue';
-import { Head } from '@inertiajs/vue3';
 import AppButton from '../Components/Public/AppButton.vue';
 import Avatar from '../Components/Public/Avatar.vue';
 import StatusBadge from '../Components/Public/StatusBadge.vue';
@@ -51,8 +50,6 @@ const percentage = (candidate, total) => {
 </script>
 
 <template>
-    <Head :title="election ? `${election.title} results` : 'Election results'" />
-
     <PublicLayout :title="election ? `${election.title} results` : 'Election results'" background="canvas">
         <template #nav>
             <AppButton v-if="$page.props.auth?.user" :href="route('dashboard')" variant="secondary">Go to ballot</AppButton>

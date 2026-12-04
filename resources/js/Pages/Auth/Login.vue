@@ -1,5 +1,5 @@
 <script setup>
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import { Link, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import AppButton from '../../Components/Public/AppButton.vue';
 import ArrowLeft from '../../Components/Icons/ArrowLeft.vue';
@@ -31,8 +31,6 @@ const submit = () => {
 </script>
 
 <template>
-    <Head title="Log in" />
-
     <PublicLayout title="Sign in" mark>
         <template #nav>
             <Link :href="route('welcome')"

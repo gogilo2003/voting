@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue';
-import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
+import { Link, router, useForm } from '@inertiajs/vue3';
 import AppButton from '../Components/Public/AppButton.vue';
 import BallotProgress from '../Components/Public/BallotProgress.vue';
 import CandidateOption from '../Components/Public/CandidateOption.vue';
@@ -17,8 +17,6 @@ const props = defineProps({
     voted: Object,
     auth: Object,
 });
-
-const page = usePage();
 
 const positions = computed(() => props.election?.positions ?? []);
 const recorded = computed(() => props.voted ?? {});
@@ -163,8 +161,6 @@ const currentSelection = computed(() => {
 </script>
 
 <template>
-    <Head :title="isComplete ? 'Vote confirmed' : 'Vote'" />
-
     <PublicLayout :title="isComplete ? 'Vote confirmed' : 'Vote'" :center="election?.title" background="canvas">
         <template #nav>
             <button type="button" @click="logout"
