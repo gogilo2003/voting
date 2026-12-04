@@ -2,16 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use Inertia\Inertia;
 use App\Models\Election;
-use Illuminate\Http\Request;
 use App\Support\ElectionTrait;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Foundation\Application;
+use Inertia\Inertia;
 
 class WelcomeController extends Controller
 {
     use ElectionTrait;
+
     /**
      * Handle the incoming request.
      */
@@ -21,33 +21,35 @@ class WelcomeController extends Controller
             ->orderBy('created_at', 'DESC')
             ->first();
 
-        $election = $this->mapElection($election->load(['positions.candidates' => function ($query) use ($election) {
-            $query->where('election_id', $election->id);
-        }, 'positions.candidates.votes']));
+        if ($election) {
+            $election->load(['positions' => fn ($query) => $query->orderBy('positions.id')]);
+            $election->load(['positions.candidates' => function ($query) use ($election) {
+                $query->where('election_id', $election->id)
+                    ->with('user');
+            }]);
+
+            $election = $this->mapElection($election);
+        }
 
         return Inertia::render('Result', [
             'canLogin' => Route::has('login'),
             'canRegister' => Route::has('register'),
-            'laravelVersion' => Application::VERSION,
-            'phpVersion' => PHP_VERSION,
-            'election' => $election
+            'election' => $election,
         ]);
     }
 
-    function results(Election $election)
+    public function results(Election $election)
     {
+        $election->load(['positions' => fn ($query) => $query->orderBy('positions.id')]);
         $election->load(['positions.candidates' => function ($query) use ($election) {
-            $query->where('election_id', $election->id);
+            $query->where('election_id', $election->id)
+                ->with('user');
         }]);
-
-        $election = $this->mapElection($election);
 
         return Inertia::render('Result', [
             'canLogin' => Route::has('login'),
             'canRegister' => Route::has('register'),
-            'laravelVersion' => Application::VERSION,
-            'phpVersion' => PHP_VERSION,
-            'election' => $election
+            'election' => $this->mapElection($election),
         ]);
     }
 }

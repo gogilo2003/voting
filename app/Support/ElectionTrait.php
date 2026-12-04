@@ -11,6 +11,8 @@ trait ElectionTrait
 {
     function mapElection(Election $election): object
     {
+        $eligibleVoters = max(Member::count() - (int) env('MINUS_VOTERS', 0), 0);
+
         $el = [
             "id" => $election->id,
             "title" => $election->title,
@@ -19,7 +21,7 @@ trait ElectionTrait
             "end" => $election->end_at->isoFormat('lll'),
             "status" => $election->end_at >= now() ? "Active" : "Closed",
             "total_voted" => $election->total_voters,
-            "total_voters" => Member::all()->count() - env('MINUS_VOTERS'),
+            "total_voters" => $eligibleVoters,
         ];
 
         if ($election->relationLoaded('positions')) {
