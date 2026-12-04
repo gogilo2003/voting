@@ -33,9 +33,12 @@ const classes = computed(() => {
 </script>
 
 <template>
-    <Link v-if="href" :href="href" :class="classes">
+    <Link v-if="href && !disabled" :href="href" :class="classes">
         <slot />
     </Link>
+    <span v-else-if="href" :class="classes" aria-disabled="true">
+        <slot />
+    </span>
     <button v-else :type="type" :disabled="disabled" :class="classes">
         <slot />
     </button>

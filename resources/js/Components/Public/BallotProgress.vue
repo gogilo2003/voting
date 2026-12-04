@@ -12,7 +12,8 @@ defineProps({
 </script>
 
 <template>
-    <ol class="flex w-full gap-3 overflow-x-auto pb-1 lg:grid lg:grid-cols-4 lg:gap-4" aria-label="Ballot progress">
+    <ol class="flex w-full gap-3 overflow-x-auto pb-1 lg:grid lg:grid-cols-[repeat(var(--ballot-columns),minmax(0,1fr))] lg:gap-4"
+        :style="{ '--ballot-columns': Math.max(positions.length, 1) }" aria-label="Ballot progress">
         <li v-for="(position, index) in positions" :key="position.id"
             :aria-current="index === current ? 'step' : undefined"
             :class="[
