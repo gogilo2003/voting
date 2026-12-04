@@ -1,3 +1,5 @@
+## Public & voting (55 frames)
+
 https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-334&t=ia0KQR13go9nhYMD-4
 https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-337&t=ia0KQR13go9nhYMD-4
 https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-340&t=ia0KQR13go9nhYMD-4
@@ -53,3 +55,37 @@ https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-6867
 https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-7017&t=ia0KQR13go9nhYMD-4
 https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-7082&t=ia0KQR13go9nhYMD-4
 https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-7153&t=ia0KQR13go9nhYMD-4
+
+## Administration (31 frames)
+
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-1111
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-1182
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-1253
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-1324
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-1395
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-1466
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-1537
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-1608
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-1679
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-1750
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-4653
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-4742
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-4801
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5031
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5221
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5347
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5429
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5530
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5617
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5656
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5695
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5750
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5805
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5813
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5821
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5829
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5837
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-5845
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-7435
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-7443
+https://www.figma.com/design/tWlUAgtSn4CU32Fspv6vW1/Voting-UI-UX?node-id=15-7453
