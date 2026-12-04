@@ -2,7 +2,7 @@
 
 **ADR ID:** `ADR_001`
 **Type:** Decision
-**Status:** Draft for approval
+**Status:** Approved
 **Date:** 2026-12-03
 **Related report:** [`RPT_001_ui-conformance-report-v1.0.md`](../reports/RPT_001_ui-conformance-report-v1.0.md)
 **Related discussion:** [`DISC_001_ui-conformance-discussion-v1.1.md`](../discussions/DISC_001_ui-conformance-discussion-v1.1.md)
