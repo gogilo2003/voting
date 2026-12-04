@@ -46,7 +46,7 @@ return [
     |
     */
 
-    'username' => 'phone',
+    'username' => 'identifier',
 
     'email' => 'email',
 
