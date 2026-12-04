@@ -9,6 +9,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Vote extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'user_id',
+        'election_id',
+        'position_id',
+        'candidate_id',
+    ];
     /**
      * Get the candidate that owns the Vote
      *

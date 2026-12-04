@@ -17,22 +17,30 @@ const props = defineProps({
         type: String,
         required: true,
     },
+    locked: Boolean,
 });
 
 const emit = defineEmits(['update:modelValue']);
 
 const selected = computed(() => String(props.modelValue) === String(props.candidate.id));
+
+const select = () => {
+    if (!props.locked) {
+        emit('update:modelValue', props.candidate.id);
+    }
+};
 </script>
 
 <template>
     <label :class="[
-        'group flex cursor-pointer flex-col gap-5 rounded-xl p-6 transition focus-within:ring-2 focus-within:ring-brand focus-within:ring-offset-2',
+        'group flex flex-col gap-5 rounded-xl p-6 transition focus-within:ring-2 focus-within:ring-brand focus-within:ring-offset-2',
+        locked ? 'cursor-default' : 'cursor-pointer',
         selected
             ? 'border-2 border-brand bg-brand-soft'
             : 'border border-line bg-surface hover:border-brand/40 hover:bg-canvas',
     ]">
-        <input type="radio" class="sr-only" :name="name" :value="candidate.id" :checked="selected"
-            @change="emit('update:modelValue', candidate.id)" />
+        <input type="radio" class="sr-only" :name="name" :value="candidate.id" :checked="selected" :disabled="locked"
+            @change="select" />
 
         <div class="flex w-full items-center justify-between gap-3">
             <Avatar :name="candidate.name" :photo="candidate.photo" size="md" />
@@ -46,7 +54,7 @@ const selected = computed(() => String(props.modelValue) === String(props.candid
         <div>
             <p class="text-lg font-semibold leading-[26px] text-ink">{{ candidate.name }}</p>
             <p :class="['mt-1 text-[13px] leading-[19px]', selected ? 'text-brand' : 'text-muted']">
-                {{ selected ? 'Selected candidate' : 'Select candidate' }}
+                {{ locked && selected ? 'Recorded vote' : selected ? 'Selected candidate' : 'Select candidate' }}
             </p>
         </div>
     </label>

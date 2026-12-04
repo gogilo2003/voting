@@ -11,7 +11,7 @@ class StoreVoteRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user() !== null;
     }
 
     /**
@@ -22,11 +22,9 @@ class StoreVoteRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "voter" => "required|integer|exists:users,id",
-            "election" => "required|integer|exists:elections,id",
-            "votes" => "required|array|min:1",
-            "votes.*.position" => "required|integer|exists:positions,id",
-            "votes.*.candidate" => "required|integer|exists:candidates,id",
+            'votes' => 'required|array|min:1',
+            'votes.*.position' => 'required|integer|distinct|exists:positions,id',
+            'votes.*.candidate' => 'required|integer|exists:candidates,id',
         ];
     }
 }
