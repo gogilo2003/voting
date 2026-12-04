@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Vote extends Model
 {
@@ -16,10 +16,9 @@ class Vote extends Model
         'position_id',
         'candidate_id',
     ];
+
     /**
      * Get the candidate that owns the Vote
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function candidate(): BelongsTo
     {
@@ -28,8 +27,6 @@ class Vote extends Model
 
     /**
      * Get the position that owns the Vote
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function position(): BelongsTo
     {
@@ -38,8 +35,6 @@ class Vote extends Model
 
     /**
      * Get the election that owns the Vote
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function election(): BelongsTo
     {
